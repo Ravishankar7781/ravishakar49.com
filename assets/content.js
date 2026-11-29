@@ -20,6 +20,8 @@ window.MODULES = ['Data Foundations', 'SQL', 'MS Excel', 'Statistics for Analyst
 
 /* Twelve weeks. A week's title and episodes are stored encoded (same as the roadmap) and only decoded
    once that week unlocks, so locked weeks can't be read from the page source.
+   first: the number of the week's first episode, when it isn't (week - 1) * 3 + 1 (Week 4 starts at Ep 11 because the bonus JOINs reel was Ep 10)
+   show: how many of the week's episodes to list, when not all of them
    files: [{name, href, type, note, ep}]  (ep = which episode of the week the file belongs to: 1, 2 or 3; it shows once that episode is out) */
 window.WEEKS = [
   { n: 1,  mods: [1, 2], files: [
@@ -49,9 +51,9 @@ window.WEEKS = [
       { ep: 3, bonus: 'The other JOINs: RIGHT, FULL OUTER, CROSS and SELF', name: 'Ep09_bonus_JOIN_cheat_sheet.pdf', href: 'files/week-03/Ep09_bonus_JOIN_cheat_sheet.pdf', type: 'PDF', note: 'Bonus: every JOIN on one page. INNER, LEFT, RIGHT, FULL OUTER (with UNION), CROSS and SELF JOIN, with pictures' },
       { ep: 3, bonus: 'The other JOINs: RIGHT, FULL OUTER, CROSS and SELF', name: 'ep09_bonus_other_joins.sql', href: 'files/week-03/ep09_bonus_other_joins.sql', type: 'SQL', note: 'Bonus: RIGHT JOIN, FULL OUTER JOIN, the forgotten-ON CROSS JOIN and a SELF JOIN, ready to run' }
     ] },
-  { n: 4,  mods: [2],    project: 1, files: [
-      { ep: 1, name: 'Ep10_CASE_WHEN_and_CTEs.pdf', href: 'files/week-04/Ep10_CASE_WHEN_and_CTEs.pdf', type: 'PDF', note: 'Ep 10 step sheet: CASE WHEN big or small, a CTE with WITH totals AS, why a CTE vanishes after one query, and your turn with the answer' },
-      { ep: 1, name: 'ep10_case_when_cte.sql', href: 'files/week-04/ep10_case_when_cte.sql', type: 'SQL', note: 'Every line from the video, and it makes the spends table for you if you missed Ep 08' }
+  { n: 4,  mods: [2],    project: 1, first: 11, show: 1, files: [   // the other-JOINs reel was Ep 10, so Week 4 starts at Ep 11; it lists just Ep 11 (window functions moved to Week 5)
+      { ep: 1, name: 'Ep11_CASE_WHEN_and_CTEs.pdf', href: 'files/week-04/Ep11_CASE_WHEN_and_CTEs.pdf', type: 'PDF', note: 'Ep 11 step sheet: CASE WHEN big or small, a CTE with WITH totals AS, why a CTE vanishes after one query, and your turn with the answer' },
+      { ep: 1, name: 'ep11_case_when_cte.sql', href: 'files/week-04/ep11_case_when_cte.sql', type: 'SQL', note: 'Every line from the video, and it makes the spends table for you if you missed Ep 08' }
     ] },
   { n: 5,  mods: [3],    files: [] },
   { n: 6,  mods: [3],    project: 2, files: [] },

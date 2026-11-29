@@ -1,4 +1,4 @@
--- Zero to Data Analyst · Week 4 · Ep 10 · CASE WHEN and CTEs
+-- Zero to Data Analyst · Week 4 · Ep 11 · CASE WHEN and CTEs
 -- Open MySQL Workbench, click your connection, then paste these into the Query tab.
 -- Run a line: click in it and press Ctrl + Enter (Cmd + Return on a Mac), or click the lightning icon.
 
@@ -31,4 +31,4 @@ SELECT * FROM totals;             -- Error Code: 1146. Table 'shop.totals' doesn
 
 -- Your turn: change the CASE WHEN so 30 pounds or more is big,
 -- then comment how many bigs you get on the reel.
--- (The answer is at the bottom of the Ep 10 step sheet.)
+-- (The answer is at the bottom of the Ep 11 step sheet.)

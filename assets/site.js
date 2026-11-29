@@ -26,8 +26,8 @@
   const epDate = (n, k) => new Date(S.seasonStart + (n - 1) * WEEK + EP_H[k - 1] * 3600e3);
   const epEarly = (n, k) => (S.epEarly || {})[n + '-' + k] || Infinity;   // an episode can open early (SITE.epEarly)
   const epOpen = (n, k) => n <= unlocked() && (k === 1 || now() >= Math.min(epDate(n, k).getTime(), epEarly(n, k)));
-  const epNo = (w, i) => 'Ep ' + String((w.n - 1) * 3 + i + 1).padStart(2, '0');
-  const epList = (w, d) => `<ol class="eps">${d.e.map((x, i) => epOpen(w.n, i + 1) ? `<li><b>${epNo(w, i)}</b> ${esc(x)}</li>` :
+  const epNo = (w, i) => 'Ep ' + String((w.first || (w.n - 1) * 3 + 1) + i).padStart(2, '0');   // WEEKS[n].first overrides the week's first episode number
+  const epList = (w, d) => `<ol class="eps">${d.e.slice(0, w.show || d.e.length).map((x, i) => epOpen(w.n, i + 1) ? `<li><b>${epNo(w, i)}</b> ${esc(x)}</li>` :
       `<li class="soon">${ICON.lock}<span>${epNo(w, i)} drops ${fmt(epDate(w.n, i + 1))}</span></li>`).join('')}</ol>`;
   const openFiles = w => w.files.filter(f => epOpen(w.n, f.ep || 1));
   const KEY = 'zda2026';
