@@ -33,5 +33,7 @@ window.SIZES = {
 "files/week-03/Ep09_bonus_JOIN_cheat_sheet.pdf": "75 KB",
 "files/week-03/ep09_bonus_other_joins.sql": "3 KB",
 "files/week-04/Ep11_CASE_WHEN_and_CTEs.pdf": "60 KB",
-"files/week-04/ep11_case_when_cte.sql": "2 KB"
+"files/week-04/ep11_case_when_cte.sql": "2 KB",
+"files/week-04/Ep12_RANK_running_totals.pdf": "77 KB",
+"files/week-04/ep12_rank_running_total.sql": "2 KB"
 };

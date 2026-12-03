@@ -51,9 +51,11 @@ window.WEEKS = [
       { ep: 3, bonus: 'The other JOINs: RIGHT, FULL OUTER, CROSS and SELF', name: 'Ep09_bonus_JOIN_cheat_sheet.pdf', href: 'files/week-03/Ep09_bonus_JOIN_cheat_sheet.pdf', type: 'PDF', note: 'Bonus: every JOIN on one page. INNER, LEFT, RIGHT, FULL OUTER (with UNION), CROSS and SELF JOIN, with pictures' },
       { ep: 3, bonus: 'The other JOINs: RIGHT, FULL OUTER, CROSS and SELF', name: 'ep09_bonus_other_joins.sql', href: 'files/week-03/ep09_bonus_other_joins.sql', type: 'SQL', note: 'Bonus: RIGHT JOIN, FULL OUTER JOIN, the forgotten-ON CROSS JOIN and a SELF JOIN, ready to run' }
     ] },
-  { n: 4,  mods: [2],    project: 1, first: 11, show: 1, files: [   // the other-JOINs reel was Ep 10, so Week 4 starts at Ep 11; it lists just Ep 11 (window functions moved to Week 5)
+  { n: 4,  mods: [2],    project: 1, first: 11, show: 2, files: [   // the other-JOINs reel was Ep 10, so Week 4 starts at Ep 11; it lists Ep 11 and Ep 12 (window functions)
       { ep: 1, name: 'Ep11_CASE_WHEN_and_CTEs.pdf', href: 'files/week-04/Ep11_CASE_WHEN_and_CTEs.pdf', type: 'PDF', note: 'Ep 11 step sheet: CASE WHEN big or small, a CTE with WITH totals AS, why a CTE vanishes after one query, and your turn with the answer' },
-      { ep: 1, name: 'ep11_case_when_cte.sql', href: 'files/week-04/ep11_case_when_cte.sql', type: 'SQL', note: 'Every line from the video, and it makes the spends table for you if you missed Ep 08' }
+      { ep: 1, name: 'ep11_case_when_cte.sql', href: 'files/week-04/ep11_case_when_cte.sql', type: 'SQL', note: 'Every line from the video, and it makes the spends table for you if you missed Ep 08' },
+      { ep: 2, name: 'Ep12_RANK_running_totals.pdf', href: 'files/week-04/Ep12_RANK_running_totals.pdf', type: 'PDF', note: 'Ep 12 step sheet: RANK() OVER, why OVER keeps every row, a running total with SUM() OVER, a top-3 bonus, and your turn with the answer' },
+      { ep: 2, name: 'ep12_rank_running_total.sql', href: 'files/week-04/ep12_rank_running_total.sql', type: 'SQL', note: 'Every line from the video plus the top-3 bonus, and it makes the spends table for you if you missed Ep 08' }
     ] },
   { n: 5,  mods: [3],    files: [] },
   { n: 6,  mods: [3],    project: 2, files: [] },
