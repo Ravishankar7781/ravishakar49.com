@@ -27,7 +27,8 @@
   const epEarly = (n, k) => (S.epEarly || {})[n + '-' + k] || Infinity;   // an episode can open early (SITE.epEarly)
   const epOpen = (n, k) => n <= unlocked() && (k === 1 || now() >= Math.min(epDate(n, k).getTime(), epEarly(n, k)));
   const epNo = (w, i) => 'Ep ' + String((w.first || (w.n - 1) * 3 + 1) + i).padStart(2, '0');   // WEEKS[n].first overrides the week's first episode number
-  const epList = (w, d) => `<ol class="eps">${d.e.slice(0, w.show || d.e.length).map((x, i) => epOpen(w.n, i + 1) ? `<li><b>${epNo(w, i)}</b> ${esc(x)}</li>` :
+  const epName = (w, d, i) => (w.eps && w.eps[i + 1]) || d.e[i];   // WEEKS[n].eps renames an episode in that week's list (the project title in d.e[2] is left alone)
+  const epList = (w, d) => `<ol class="eps">${d.e.slice(0, w.show || d.e.length).map((x, i) => epOpen(w.n, i + 1) ? `<li><b>${epNo(w, i)}</b> ${esc(epName(w, d, i))}</li>` :
       `<li class="soon">${ICON.lock}<span>${epNo(w, i)} drops ${fmt(epDate(w.n, i + 1))}</span></li>`).join('')}</ol>`;
   const openFiles = w => w.files.filter(f => epOpen(w.n, f.ep || 1));
   const KEY = 'zda2026';
@@ -69,7 +70,7 @@
       // each episode gets its own block and link (#ep-09); a bonus reel's files sit in their own block after it (#ep-09-bonus)
       const epId = k => 'ep-' + epNo(w, k - 1).slice(3);
       const files = fl.length ? eps.map(k => { const main = fl.filter(f => (f.ep || 1) === k && !f.bonus), bon = fl.filter(f => (f.ep || 1) === k && f.bonus);
-          return (main.length ? `<div class="epfiles" id="${epId(k)}"><h4><b>${epNo(w, k - 1)}</b>${esc(d.e[k - 1])}</h4>
+          return (main.length ? `<div class="epfiles" id="${epId(k)}"><h4><b>${epNo(w, k - 1)}</b>${esc(epName(w, d, k - 1))}</h4>
             <ul class="files">${main.map(fileRow).join('')}</ul></div>` : '') +
             (bon.length ? `<div class="epfiles bonus" id="${epId(k)}-bonus"><h4><b>${epNo(w, k - 1)} bonus</b>${esc(bon[0].bonus)}</h4>
             <ul class="files">${bon.map(fileRow).join('')}</ul></div>` : ''); }).join('') :
