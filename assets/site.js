@@ -27,6 +27,7 @@
   const epEarly = (n, k) => (S.epEarly || {})[n + '-' + k] || Infinity;   // an episode can open early (SITE.epEarly)
   const epOpen = (n, k) => n <= unlocked() && (k === 1 || now() >= Math.min(epDate(n, k).getTime(), epEarly(n, k)));
   const epNo = (w, i) => 'Ep ' + String((w.first || (w.n - 1) * 3 + 1) + i).padStart(2, '0');   // WEEKS[n].first overrides the week's first episode number
+  const wTitle = (w, d) => w.t || d.t;   // WEEKS[n].t overrides the week's stored title
   const epName = (w, d, i) => (w.eps && w.eps[i + 1]) || d.e[i];   // WEEKS[n].eps renames an episode in that week's list (the project title in d.e[2] is left alone)
   const epList = (w, d) => `<ol class="eps">${d.e.slice(0, w.show || d.e.length).map((x, i) => epOpen(w.n, i + 1) ? `<li><b>${epNo(w, i)}</b> ${esc(epName(w, d, i))}</li>` :
       `<li class="soon">${ICON.lock}<span>${epNo(w, i)} drops ${fmt(epDate(w.n, i + 1))}</span></li>`).join('')}</ol>`;
@@ -77,7 +78,7 @@
         `<p class="lockline">${ICON.dl}Files for this week land here as each episode drops.</p>`;
       return `<article class="card wk${w.n === u ? ' now' : ''}" id="week-${w.n}" style="--mc:${mc}">
           <div class="top"><b>WEEK ${String(w.n).padStart(2, '0')}</b><span>${w.n === u ? 'This week' : 'Open since ' + date}</span></div>
-          <div class="body">${modChips(w)}<h3>${esc(d.t)}</h3>
+          <div class="body">${modChips(w)}<h3>${esc(wTitle(w, d))}</h3>
             ${epList(w, d)}${files}
             <div class="foot">${projTag(w)}<button class="btn sm" data-copy="week-${w.n}">${ICON.link}Copy link</button></div></div></article>`;
     }).join('');
@@ -110,7 +111,7 @@
       } else {
         const w = W[u - 1], d = info(w);
         el.innerHTML = `<article class="card wk now" style="--mc:var(--m${w.mods[w.mods.length - 1]})"><div class="top"><b>WEEK ${String(u).padStart(2, '0')}</b><span>This week</span></div>
-          <div class="body">${modChips(w)}<h3>${esc(d.t)}</h3>${epList(w, d)}
+          <div class="body">${modChips(w)}<h3>${esc(wTitle(w, d))}</h3>${epList(w, d)}
           <div class="foot"><a class="btn sm gold" href="resources.html#week-${u}">Get this week's files ${ICON.arrow}</a>${projTag(w)}</div></div></article>`;
       }
     });

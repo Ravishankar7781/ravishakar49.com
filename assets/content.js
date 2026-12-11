@@ -22,6 +22,7 @@ window.MODULES = ['Data Foundations', 'SQL', 'MS Excel', 'Statistics for Analyst
    once that week unlocks, so locked weeks can't be read from the page source.
    first: the number of the week's first episode, when it isn't (week - 1) * 3 + 1 (Week 4 starts at Ep 11 because the bonus JOINs reel was Ep 10)
    show: how many of the week's episodes to list, when not all of them
+   t: the week's title, when it isn't the one stored in WEEK_ENC (Week 5 became SQL when SQL ran longer than planned)
    files: [{name, href, type, note, ep}]  (ep = which episode of the week the file belongs to: 1, 2 or 3; it shows once that episode is out) */
 window.WEEKS = [
   { n: 1,  mods: [1, 2], files: [
@@ -59,7 +60,10 @@ window.WEEKS = [
       { ep: 3, name: 'Ep13_quick_wins.pdf', href: 'files/week-04/Ep13_quick_wins.pdf', type: 'PDF', note: 'Ep 13 step sheet: DISTINCT, COUNT(DISTINCT), LIMIT with ORDER BY, MIN and MAX, two errors to watch for, and your turn with the answer' },
       { ep: 3, name: 'ep13_quick_wins.sql', href: 'files/week-04/ep13_quick_wins.sql', type: 'SQL', note: 'Every line from the video, and it makes the spends table for you if you missed Ep 08' }
     ] },
-  { n: 5,  mods: [3],    files: [] },
+  { n: 5,  mods: [2],    t: 'Subqueries, dates and rankings', first: 14, show: 1, eps: { 1: 'Subqueries: a query inside a query' }, files: [   // SQL ran longer than the first plan, so Week 5 is SQL now and starts at Ep 14 (Ep 13 sits in Week 4)
+      { ep: 1, name: 'Ep14_subqueries.pdf', href: 'files/week-05/Ep14_subqueries.pdf', type: 'PDF', note: 'Ep 14 step sheet: the inner query on its own, putting it inside WHERE, above average with >, two errors to watch for, and your turn with the answer' },
+      { ep: 1, name: 'ep14_subqueries.sql', href: 'files/week-05/ep14_subqueries.sql', type: 'SQL', note: 'Every line from the video, and it makes the spends table for you if you missed Ep 08' }
+    ] },
   { n: 6,  mods: [3],    project: 2, files: [] },
   { n: 7,  mods: [4],    files: [] },
   { n: 8,  mods: [5],    files: [] },
