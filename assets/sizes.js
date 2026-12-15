@@ -39,5 +39,7 @@ window.SIZES = {
 "files/week-04/Ep13_quick_wins.pdf": "73 KB",
 "files/week-04/ep13_quick_wins.sql": "2 KB",
 "files/week-05/Ep14_subqueries.pdf": "77 KB",
-"files/week-05/ep14_subqueries.sql": "2 KB"
+"files/week-05/ep14_subqueries.sql": "2 KB",
+"files/week-05/Ep15_clean_data.pdf": "74 KB",
+"files/week-05/ep15_clean_data.sql": "2 KB"
 };
