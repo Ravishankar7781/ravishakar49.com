@@ -60,11 +60,13 @@ window.WEEKS = [
       { ep: 3, name: 'Ep13_quick_wins.pdf', href: 'files/week-04/Ep13_quick_wins.pdf', type: 'PDF', note: 'Ep 13 step sheet: DISTINCT, COUNT(DISTINCT), LIMIT with ORDER BY, MIN and MAX, two errors to watch for, and your turn with the answer' },
       { ep: 3, name: 'ep13_quick_wins.sql', href: 'files/week-04/ep13_quick_wins.sql', type: 'SQL', note: 'Every line from the video, and it makes the spends table for you if you missed Ep 08' }
     ] },
-  { n: 5,  mods: [2],    t: 'Subqueries and clean data', first: 14, show: 2, eps: { 1: 'Subqueries: a query inside a query', 2: 'Clean messy data: LENGTH, TRIM and REPLACE' }, files: [   // SQL ran longer than the first plan, so Week 5 is SQL now and starts at Ep 14 (Ep 13 sits in Week 4)
+  { n: 5,  mods: [2],    t: 'Subqueries and clean data', first: 14, show: 3, eps: { 1: 'Subqueries: a query inside a query', 2: 'Clean messy data: LENGTH, TRIM and REPLACE', 3: 'Change data safely: UPDATE and DELETE' }, files: [   // SQL ran longer than the first plan, so Week 5 is SQL now and starts at Ep 14 (Ep 13 sits in Week 4)
       { ep: 1, name: 'Ep14_subqueries.pdf', href: 'files/week-05/Ep14_subqueries.pdf', type: 'PDF', note: 'Ep 14 step sheet: the inner query on its own, putting it inside WHERE, above average with >, two errors to watch for, and your turn with the answer' },
       { ep: 1, name: 'ep14_subqueries.sql', href: 'files/week-05/ep14_subqueries.sql', type: 'SQL', note: 'Every line from the video, and it makes the spends table for you if you missed Ep 08' },
       { ep: 2, name: 'Ep15_clean_data.pdf', href: 'files/week-05/Ep15_clean_data.pdf', type: 'PDF', note: 'Ep 15 step sheet: the deliveries table, the wrong answer, finding the hidden space with LENGTH, TRIM, two things to check, and your turn with the answer' },
-      { ep: 2, name: 'ep15_clean_data.sql', href: 'files/week-05/ep15_clean_data.sql', type: 'SQL', note: 'Every line from the video, and it makes the deliveries table for you (8 rows, one hidden space)' }
+      { ep: 2, name: 'ep15_clean_data.sql', href: 'files/week-05/ep15_clean_data.sql', type: 'SQL', note: 'Every line from the video, and it makes the deliveries table for you (8 rows, one hidden space)' },
+      { ep: 3, name: 'Ep16_update_delete.pdf', href: 'files/week-05/Ep16_update_delete.pdf', type: 'PDF', note: 'Ep 16 step sheet: Error 1175 and why it saves you, adding a primary key, UPDATE with WHERE, the check, three errors to watch for, and your turn with the answer' },
+      { ep: 3, name: 'ep16_update_delete.sql', href: 'files/week-05/ep16_update_delete.sql', type: 'SQL', note: 'Every line from the video, and it resets the deliveries table and switches Safe Updates on for you' }
     ] },
   { n: 6,  mods: [3],    project: 2, files: [] },
   { n: 7,  mods: [4],    files: [] },

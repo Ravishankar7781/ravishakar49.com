@@ -41,5 +41,7 @@ window.SIZES = {
 "files/week-05/Ep14_subqueries.pdf": "77 KB",
 "files/week-05/ep14_subqueries.sql": "2 KB",
 "files/week-05/Ep15_clean_data.pdf": "74 KB",
-"files/week-05/ep15_clean_data.sql": "2 KB"
+"files/week-05/ep15_clean_data.sql": "2 KB",
+"files/week-05/Ep16_update_delete.pdf": "80 KB",
+"files/week-05/ep16_update_delete.sql": "2 KB"
 };
